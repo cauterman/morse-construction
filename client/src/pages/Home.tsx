@@ -32,6 +32,7 @@ import { FAQ_DATA } from "../faqData";
 import { PROCESS_STEPS } from "../processData";
 import { HOUSE_PLANS, getHousePlan } from "../housePlans";
 import TestimonialSection from "@/components/TestimonialSection";
+import MobileMenu from "@/components/MobileMenu";
 
 // Morse Construction project assets
 const ASSETS = {
@@ -167,6 +168,19 @@ export default function Home() {
             >
               Get Started
             </Button>
+            <MobileMenu
+                className="lg:hidden"
+                links={[
+                  { label: "About Us", href: "#about" },
+                  { label: "Our Process", href: "#process" },
+                  { label: "Featured Project", href: "#featured-project" },
+                  { label: "7 Things Series", href: "/seven-things" },
+                  { label: "Posts", href: "/social" },
+                  { label: "Area Information", href: "/area-info" },
+                  { label: "House Plans", href: "#plans" },
+                  { label: "FAQ", href: "#faq" },
+                ]}
+              />
           </div>
         </div>
       </header>
