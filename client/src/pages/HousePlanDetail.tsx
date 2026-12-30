@@ -1,3 +1,4 @@
+import MobileMenu from "@/components/MobileMenu";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowRight, Bath, BedDouble, CheckCircle, Download, FileText, Mail, Maximize2, Phone, Ruler, ZoomIn, ZoomOut } from "lucide-react";
@@ -45,9 +46,22 @@ export default function HousePlanDetail() {
             <Link href="/area-info" className="hover:text-[#1C3F24]">Area Information</Link>
             <Link href="/social" className="hover:text-[#1C3F24]">Posts</Link>
           </nav>
-          <Button asChild className={`${primaryButton} shrink-0 px-4 sm:px-6`}>
-            <a href={inquiryUrl}>Get Started</a>
-          </Button>
+          <div className="flex items-center gap-4">
+            <Button asChild className={`${primaryButton} shrink-0 px-4 sm:px-6`}>
+              <a href={inquiryUrl}>Get Started</a>
+            </Button>
+            <MobileMenu
+                className="xl:hidden"
+                links={[
+                  { label: "About Us", href: "/#about" },
+                  { label: "Our Process", href: "/#process" },
+                  { label: "Featured Build", href: "/#featured-project" },
+                  { label: "House Plans", href: "/#plans" },
+                  { label: "Area Information", href: "/area-info" },
+                  { label: "Posts", href: "/social" },
+                ]}
+              />
+          </div>
         </div>
       </header>
 

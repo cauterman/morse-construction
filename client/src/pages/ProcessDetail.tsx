@@ -1,3 +1,4 @@
+import MobileMenu from "@/components/MobileMenu";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -45,9 +46,24 @@ export default function ProcessDetail() {
             <Link href="/social" className="hover:text-[#1C3F24] transition-colors">Posts</Link>
           </nav>
 
-          <Button asChild className="bg-[#1C3F24] hover:bg-[#142F1A] text-white rounded-none hidden sm:inline-flex">
-            <a href="/#contact">Contact Us</a>
-          </Button>
+          <div className="flex items-center gap-4">
+            <Button asChild className="bg-[#1C3F24] hover:bg-[#142F1A] text-white rounded-none hidden sm:inline-flex">
+              <a href="/#contact">Contact Us</a>
+            </Button>
+            <MobileMenu
+                className="xl:hidden"
+                links={[
+                  { label: "About Us", href: "/#about" },
+                  { label: "Process", href: "/#process" },
+                  { label: "Featured Build", href: "/#featured-project" },
+                  { label: "Plans", href: "/#plans" },
+                  { label: "FAQ", href: "/#faq" },
+                  { label: "Area Information", href: "/area-info" },
+                  { label: "Posts", href: "/social" },
+                  { label: "Contact Us", href: "/#contact" },
+                ]}
+              />
+          </div>
         </div>
       </header>
 
